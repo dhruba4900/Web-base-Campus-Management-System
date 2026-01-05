@@ -1,0 +1,126 @@
+/* ===============================
+   Tailwind CSS v4
+================================ */
+@import "tailwindcss";
+
+/* ===============================
+   Global Reset & Typography
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* FORCE LIGHT MODE */
+  color-scheme: light;
+}
+
+/* ===============================
+   Body (WHITE BACKGROUND)
+================================ */
+body {
+  min-height: 100vh;
+  background-color: #f8fafc; /* soft professional white */
+  color: #0f172a;            /* dark readable text */
+}
+
+/* ===============================
+   Links
+================================ */
+a {
+  font-weight: 500;
+  color: #2563eb; /* blue-600 */
+  text-decoration: none;
+}
+
+a:hover {
+  color: #1d4ed8; /* blue-700 */
+}
+
+/* ===============================
+   Headings
+================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ===============================
+   Buttons (Professional)
+================================ */
+button {
+  border-radius: 8px;
+  border: none;
+  padding: 0.6em 1.2em;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* ===============================
+   Custom Utility Classes
+================================ */
+
+/* Card / Panel */
+.soft-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Border for layout sections */
+.soft-border {
+  border: 1px solid #e2e8f0;
+}
+
+/* Hover animation */
+.soft-hover {
+  transition: all 0.3s ease;
+}
+
+.soft-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(59, 130, 246, 0.25);
+}
+
+/* ===============================
+   Inputs
+================================ */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* ===============================
+   REMOVE DARK MODE COMPLETELY
+================================ */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+}
+
+/* ===============================
+   Admin Buttons (Control Actions)
+================================ */
+.admin-btn {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.25s ease;
+}
+
+.admin-btn:hover {
+  background: #1d4ed8;
+}

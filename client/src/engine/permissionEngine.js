@@ -1,0 +1,52 @@
+/**
+ * ROLE DEFINITIONS
+ * These represent job positions, NOT UI roles
+ */
+export const ROLES = {
+  SUPER_ADMIN: "SUPER_ADMIN",
+  ACADEMIC_ADMIN: "ACADEMIC_ADMIN",
+  STAFF_ADMIN: "STAFF_ADMIN",
+  AUDITOR: "AUDITOR",
+};
+
+/**
+ * PERMISSION DEFINITIONS
+ * Atomic actions the system understands
+ */
+export const PERMISSIONS = {
+  MANAGE_STUDENTS: "MANAGE_STUDENTS",
+  MANAGE_TEACHERS: "MANAGE_TEACHERS",
+  UPDATE_ATTENDANCE_RULES: "UPDATE_ATTENDANCE_RULES",
+  UPDATE_TIME_RULES: "UPDATE_TIME_RULES",
+  VIEW_AUDIT_LOGS: "VIEW_AUDIT_LOGS",
+  EXPORT_DATA: "EXPORT_DATA",
+};
+
+/**
+ * ROLE → PERMISSION MAPPING
+ * Single source of truth
+ */
+export const ROLE_PERMISSION_MAP = {
+  SUPER_ADMIN: Object.values(PERMISSIONS),
+
+  ACADEMIC_ADMIN: [
+    PERMISSIONS.UPDATE_ATTENDANCE_RULES,
+    PERMISSIONS.UPDATE_TIME_RULES,
+    PERMISSIONS.VIEW_AUDIT_LOGS,
+  ],
+
+  STAFF_ADMIN: [
+    PERMISSIONS.MANAGE_STUDENTS,
+    PERMISSIONS.MANAGE_TEACHERS,
+  ],
+
+  AUDITOR: [PERMISSIONS.VIEW_AUDIT_LOGS],
+};
+
+/**
+ * Permission Check Function
+ * Used EVERYWHERE before sensitive action
+ */
+export function hasPermission(role, permission) {
+  return ROLE_PERMISSION_MAP[role]?.includes(permission) || false;
+}
